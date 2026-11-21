@@ -2,6 +2,7 @@
 
 ARG _dev_image_="docker.io/haskell:slim-bookworm"
 ARG _app_port_="50000"
+ARG _ghpcup_url_="https://get-ghcup.haskell.org"
 
 #################################
 ###     development stage     ###
@@ -9,9 +10,18 @@ ARG _app_port_="50000"
 FROM ${_dev_image_} AS development
 ARG _dev_image_
 ARG _app_port_
+ARG _ghpcup_url_
 
 LABEL org.label-schema.schema-version='1.0'
 LABEL base.image='${_dev_image_}'
+
+# # -- Installing ghcup
+# RUN <<ghcup
+# apt update;
+# apt install -y curl build-essential;
+# curl --proto '=https' --tlsv1.2 -sSf ${_ghpcup_url_} -o /tmp/ghcup-install.sh
+# /tmp/ghcup-install.sh
+# ghcup
 
 EXPOSE 50000/tcp
 ENV APP_PORT=${_app_port_}
