@@ -9,7 +9,7 @@ Actividad 01 -- Problema para resolver comparando paradigmas
 ---
 
 
-# Definición de `devcontainers`
+# Creación de `devcontainers`
 
 El presente proyecto incluye una definición de entorno de desarrollo basado en `devcontainers`.
 Para ello, se incluye una pila de aplicación definida en el archivo `Docker/docker-compose.haskell.yaml`, donde se desplegará un servicio llamado `app`. Este servicio está construido usando una imagen Docker `docker.io/haskell:slim-bookworm`.
@@ -37,7 +37,23 @@ x-env_variables: &env-vars
       - APP_PORT=${APP_PORT:-50000}
 ```
 
+### Compilar aplicación
 
+En primer lugar, se deberá desplegar el `devcontainer`, y una vez se esté conectado al mismo, realizaremos los siguientes pasos:
+
+1. Para compilar la aplicación, ejecutar los siguientes comandos:
+
+```shell
+cd /workspace/src
+ghc coloreado.hs -o coloreado
+```
+
+2. Este comando creará el binario `coloreado`, el cual se podrá ejecutar con los siguientes comandos:
+
+```shell
+cd /workspace/src
+./coloreado
+```
 
 ## Licencia
 
