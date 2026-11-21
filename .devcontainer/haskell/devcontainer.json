@@ -1,0 +1,20 @@
+{
+    "name": "unir-act01",
+    "dockerComposeFile": [
+        "../../Docker/docker-compose.haskell.yaml"
+    ],
+    "service": "app",
+    "workspaceFolder": "/workspace",
+    "remoteUser": "root",
+    "customizations": {
+        "vscode": {
+            "extensions": [
+                "redhat.vscode-yaml",
+                "haskell.haskell",
+                "hoovercj.haskell-linter"
+            ]
+        }
+    },
+
+    "postCreateCommand": "cd /workspace/.devcontainer/haskell; chmod +x -v post-create.sh; ./post-create.sh"
+}
