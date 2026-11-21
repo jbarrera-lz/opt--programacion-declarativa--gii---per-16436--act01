@@ -1,0 +1,59 @@
+##------------------------------------------------##
+##              Anchors definitions               ##
+##------------------------------------------------##
+x-logging: &logging
+    logging:
+        driver: "json-file"
+        options:
+            max-size: 10m
+            max-file: "3"
+            compress: "true"
+
+x-env_variables: &env-vars
+    environment:
+      - APP_IP_ADDRESS=${APP_IP_ADDRESS:-172.18.0.3}
+      - APP_PORT=${APP_PORT:-50000}
+
+##------------------------------------------------##
+##             Networks definitions               ##
+##------------------------------------------------##
+networks:
+  unir:
+    ipam:
+      config:
+        - subnet: 172.18.0.0/24
+          gateway: 172.18.0.1
+          ip_range: 172.18.0.0/28
+
+##------------------------------------------------##
+##             Volumenes definitions              ##
+##------------------------------------------------##
+volumes:
+  {}
+
+##------------------------------------------------##
+##             Services definitions               ##
+##------------------------------------------------##
+services:
+  app:
+    <<: [*logging, *env-vars]
+    volumes:
+      - ../:/workspace/:rw
+    container_name: app
+    hostname: app
+    build:
+      context: ..
+      dockerfile: ./Docker/containerfile
+      target: development
+      args:
+        _dev_image_: "docker.io/haskell:slim-bookworm"
+        _app_port_: ${APP_PORT:-50000}
+    image: unir/gii-per-16436/opt-programacion-declarativa:development
+    restart: unless-stopped
+    stdin_open: true
+    ports:
+      - ${APP_PORT:-5000}:${APP_PORT:-5000}/tcp
+    networks:
+      unir:
+        ipv4_address: ${APP_IP_ADDRESS:-172.18.0.3}
+    depends_on: {}
